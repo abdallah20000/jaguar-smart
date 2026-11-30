@@ -8,7 +8,7 @@
 |---|---|
 | `tuya_suez_system_114_126.sql` | **السكريبت الجاهز**: migrations 114→126 بتاعة AIX في ملف واحد لتويا. يتشغّل باليد في SQL Editor بتاع `snrsfpprlynixotjipmo`. transaction واحدة، وآمن لو اتشغّل مرتين. |
 | `build.mjs` + `parts/` | المولّد. ما تعدّلش الـ SQL بإيدك: `node supabase/tuya-system/build.mjs <aix-website/supabase/migrations>` |
-| `test/run.sh` | اختبار محلي على Postgres فاضي (stubs + سكيما المشروع 001→112 + السكريبت مرتين + `smoke.sql`) |
+| `test/run.sh` | اختبار محلي على Postgres فاضي، مرتين: مشروع نضيف، ومشروع عليه التركيب القديم (stubs + سكيما المشروع 001→112 + السكريبت مرتين + `smoke.sql`) |
 | `test/push.test.mjs` | اختبار دالة الـ push (تشفير RFC 8291 + توقيع VAPID) من غير ما يبعت حاجة |
 | `site/tuya-suez/system/config.js` | **الملف الوحيد اللي بيختلف بين نشرة ونشرة**: Supabase URL + anon key، الشركة، البراندنج، قالب عرض السعر PDF |
 | `functions/api/sys-push.js` | دالة الإشعارات على Cloudflare Pages (بدل Netlify) |
@@ -18,6 +18,10 @@
 الجداول القديمة (`leads, follow_ups, quotations, quotation_items, products, inventory_items, installations, installation_items, installation_photos, team_members`) مشتركة بين جاكور وتويا ومتفصلة بعمود `company` (migration 004). دوال النظام `sys_*` بتعدّي الـ RLS (SECURITY DEFINER)، فكل دالة بتقرا وتكتب من view اسمه `sys_l_<الجدول>` فيه صفوف `company = 'tuya-suez'` بس ومعاه `WITH CHECK OPTION`. يعني صف جاكور مستحيل يتقري أو يتكتب من نظام تويا، حتى لو الدالة فيها غلطة.
 
 السكريبت بيقف من أول سطر لو جدول من دول مش موجود أو مالوش عمود `company`.
+
+## تركيب قديم للنظام على نفس القاعدة
+
+القاعدة الحقيقية كان عليها نسخة أقدم من النظام (12 جدول `sys_` فاضيين + 37 دالة) مش موجودة في أي repo. السكريبت بيتعامل معاها لوحده (`parts/reconcile.sql`): أي دالة `sys_` توقيعها أو الـ return type بتاعها اختلف بتتشال وتتعمل تاني، وأي عمود ناقص بيتضاف، والـ checks القديمة بتتبدّل. دوال و constraints بس — ولا جدول ولا عمود ولا صف بيتمسح. الشكل المطلوب متسجّل في `parts/expected_schema.json` (بيتولّد من `test/run.sh`)، والحالة القديمة للاختبار في `test/old_install.sql`.
 
 ## اللي بيتغيّر في الجداول القديمة (إضافة بس)
 
