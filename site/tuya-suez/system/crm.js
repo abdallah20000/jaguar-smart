@@ -10,7 +10,7 @@ const Q_ST = { draft: "مسودة", sent: "اتبعت", accepted: "اتقبل �
 const D_ST = { pending: "الخصم مستني موافقة", approved: "الخصم اتوافق عليه", rejected: "الخصم اترفض" };
 const CH = { call: "مكالمة", whatsapp: "واتساب", visit: "زيارة", email: "إيميل" };
 const OUT = { interested: "مهتم", wants_visit: "عايز معاينة", thinking: "بيفكر", not_interested: "مش مهتم", not_now: "مش دلوقتي", no_answer: "مردش" };
-const DISCS = CFG.crm.discounts;
+const DISCS = CFG.crm.discounts, DISC_MAX = CFG.crm.discountApprovalAbove;
 const lbl = (list, v) => (list.find(x => x[0] === v) || [, v || "—"])[1];
 const money = n => Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const waLink = p => { let n = String(p || "").replace(/\D/g, ""); if (n.startsWith("0")) n = "2" + n; return "https://wa.me/" + n; };
@@ -46,7 +46,7 @@ const HTML2PDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/
 Object.assign(ERRORS, {
   "duplicate phone": "الموبايل ده متسجّل قبل كده لعميل تاني", "won needs an accepted quotation": "مينفعش «اتقفل ✓» من غير عرض سعر «اتقبل» — البيعة ما تتحسبش من غير عميل + عرض سعر",
   "name required": "اكتب اسم العميل", "phone required": "اكتب موبايل صحيح", "note required": "اكتب اللي حصل",
-  "discount not allowed": "الخصم المسموح 0/10/20/30/40% بس", "discount needs approval": "الخصم أكتر من 20% ومحتاج موافقة الأول",
+  "discount not allowed": "الخصم المسموح " + DISCS.join("/") + "% بس", "discount needs approval": "الخصم أكتر من " + DISC_MAX + "% ومحتاج موافقة الأول",
   "quote is locked": "العرض اتبعت ومينفعش يتعدّل — اعمل نسخة جديدة", "add at least one line": "ضيف بند واحد على الأقل",
   "qty must be more than zero": "العدد لازم يكون أكبر من صفر", "a quotation needs a client": "عرض السعر لازم يكون على عميل",
   "lead not found": "العميل مش موجود", "quotation not found": "العرض مش موجود", "bad template": "قالب مش معروف",
@@ -298,7 +298,7 @@ function calc() {
   const sub = Q.items.reduce((s, i) => s + lineTotal(i), 0), gross = Q.items.reduce((s, i) => s + (Number(i.qty) || 0) * (Number(i.unit_price) || 0), 0);
   const instPct = Number(Q.head.install_pct) || 0, discPct = Number(Q.head.discount_pct) || 0;
   const inst = Math.round(sub * instPct / 100), disc = Math.round((sub + inst) * discPct / 100);
-  const need = !crm.is_admin && (gross <= 0 ? discPct > 20 : 1 - sub * (1 - discPct / 100) / gross > 0.2001);
+  const need = !crm.is_admin && (gross <= 0 ? discPct > DISC_MAX : 1 - sub * (1 - discPct / 100) / gross > DISC_MAX / 100 + 0.0001);
   return { sub, instPct, inst, discPct, disc, total: sub + inst - disc, need };
 }
 const priceFor = (p, type) => type === "dealer" ? (p.dealer_price ?? p.end_user_price) : p.end_user_price;
@@ -340,7 +340,7 @@ function renderQuote() {
     if (st === "approved" && !qDirty) return `<div class="warn ok">✓ الخصم اتوافق عليه — تقدر تطلّع الـ PDF.</div>`;
     if (st === "pending") return `<div class="warn">⏳ الخصم مستني موافقة${Q.discount_requested_by ? " (طلبه " + esc(Q.discount_requested_by.split("@")[0]) + ")" : ""}.
       ${Q.can_review ? `<div class="actions"><button class="btn lime sm" id="dOk">موافق</button><button class="btn red sm" id="dNo">ارفض</button></div>` : ""}</div>`;
-    return `<div class="warn ${st === "rejected" ? "red" : ""}">${st === "rejected" ? "الخصم اترفض" + (Q.discount_note ? ": " + esc(Q.discount_note) : "") + ". عدّل واطلب تاني." : "الخصم الإجمالي أكتر من 20% — لازم موافقة قبل ما العرض يتبعت."}
+    return `<div class="warn ${st === "rejected" ? "red" : ""}">${st === "rejected" ? "الخصم اترفض" + (Q.discount_note ? ": " + esc(Q.discount_note) : "") + ". عدّل واطلب تاني." : "الخصم الإجمالي أكتر من " + DISC_MAX + "% — لازم موافقة قبل ما العرض يتبعت."}
       ${ed ? `<div class="actions"><button class="btn sm" id="dReq">احفظ واطلب موافقة</button></div>` : ""}</div>`;
   };
   v.innerHTML = `<div class="detail">
@@ -554,7 +554,7 @@ async function makePdf() {
   if (pendingFile) { const r = await shareOrDownload(pendingFile); if (r !== "needs-tap") { pendingFile = null; btn.textContent = "📄 PDF وابعته"; } return; }
   if (Q.can_edit && (qDirty || !Q.id)) { if (!await saveQuote()) return; }
   if (Q.status === "draft" && calc().need && Q.discount_status !== "approved") {
-    toast(Q.discount_status === "pending" ? "لسه مستني موافقة على الخصم" : "الخصم أكتر من 20% ومحتاج موافقة — اضغط «احفظ واطلب موافقة»"); renderQuote(); return;
+    toast(Q.discount_status === "pending" ? "لسه مستني موافقة على الخصم" : "الخصم أكتر من " + DISC_MAX + "% ومحتاج موافقة — اضغط «احفظ واطلب موافقة»"); renderQuote(); return;
   }
   const b = $("qPdf"); b.disabled = true; b.textContent = "بيجهز الـ PDF…";
   try {

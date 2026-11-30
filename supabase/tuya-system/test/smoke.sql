@@ -136,6 +136,7 @@ begin
                       'install_pct', 5, 'discount_pct', 0)::jsonb,
     '[{"product_id":"11111111-0000-0000-0000-0000000000a1","name":"مفتاح تويا","qty":3,"unit_price":1000,"discount_pct":0}]');
   perform public.sys_crm_quote_discount(v_q, 'request'); perform public.sys_crm_quote_discount(v_q, 'approve');
+  -- discount rule of Tuya Suez: approval only above 30% (checked as a salesman further down)
   perform public.sys_crm_quote_set_status(v_q, 'sent');
   perform public.sys_crm_quote_set_status(v_q, 'accepted');
   perform public.sys_sale_candidates();
@@ -294,6 +295,15 @@ begin
   perform t.refused('select public.sys_products_admin()', 'not allowed');
   perform t.refused('select public.sys_money_overview()', 'not allowed');
   perform t.refused($q$select public.sys_set_admin('omar@ts.test', true)$q$, 'not allowed');
+  -- Tuya Suez discount rule: 30% goes out without approval, 36% (line 20% + quote 20%) is refused until approved
+  j := public.sys_crm_quote_save(null, (select x.v from t.ids x where x.k = 'lead'),
+    json_build_object('client_name', 'عميل تويا جديد', 'client_type', 'end_customer', 'quote_date', current_date, 'valid_until', current_date + 7, 'install_pct', 0, 'discount_pct', 30)::jsonb,
+    '[{"product_id":"11111111-0000-0000-0000-0000000000a1","name":"مفتاح تويا","qty":1,"unit_price":1000,"discount_pct":0}]');
+  perform public.sys_crm_quote_set_status(j ->> 'id', 'sent');
+  j := public.sys_crm_quote_save(null, (select x.v from t.ids x where x.k = 'lead'),
+    json_build_object('client_name', 'عميل تويا جديد', 'client_type', 'end_customer', 'quote_date', current_date, 'valid_until', current_date + 7, 'install_pct', 0, 'discount_pct', 20)::jsonb,
+    '[{"product_id":"11111111-0000-0000-0000-0000000000a1","name":"مفتاح تويا","qty":1,"unit_price":1000,"discount_pct":20}]');   -- 20% + 20% = 36%
+  perform t.refused(format($q$select public.sys_crm_quote_set_status(%L, 'sent')$q$, j ->> 'id'), 'discount needs approval');
   perform public.sys_my_tasks(null); perform public.sys_dash(null); perform public.sys_notifications_list(20);
 end $$;
 

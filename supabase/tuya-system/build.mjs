@@ -58,6 +58,14 @@ function transform(name, sql) {
     // leads.status of this project has no 'visit_scheduled' (check constraint of migration 001, shared with Jaguar)
     s = must(s, "'contacted','visit_scheduled','site_visit'", "'contacted','site_visit'", name);
   }
+  if (name.startsWith("117")) {
+    // Tuya Suez rule (Abdallah's decision, same as the old Tuya CRM): approval only when the overall discount is above 30% (AIX: 20%)
+    for (const [from, to, n] of [["v_tdp > 20 else", "v_tdp > 30 else", 1], ["::numeric > 20\n", "::numeric > 30\n", 1],
+                                 ["> 0.2001", "> 0.3001", 2], ["above 20%", "above 30%", 2]]) {
+      if (s.split(from).length - 1 !== n) throw new Error(`${name}: expected ${n} x "${from.trim()}", found ${s.split(from).length - 1}`);
+      s = s.split(from).join(to);
+    }
+  }
   if (name.startsWith("118")) {
     // install-photos is one bucket for Jaguar and Tuya Suez: a system user only reaches files of a Tuya Suez installation
     // (the path always starts with the installation id), and product images get their own bucket.

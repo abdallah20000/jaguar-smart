@@ -2212,8 +2212,8 @@ begin
   v_inst  := round(v_sub * v_ipct / 100);
   v_disc  := round((v_sub + v_inst) * v_tdp / 100);
   v_total := round(v_sub + v_inst - v_disc, 2);
-  -- same rule as the old CRM: approval only when the overall discount (lines + whole quote) is above 20%
-  v_need := case when v_gross <= 0 then v_tdp > 20 else 1 - v_sub * (1 - v_tdp / 100) / v_gross > 0.2001 end;
+  -- same rule as the old CRM: approval only when the overall discount (lines + whole quote) is above 30%
+  v_need := case when v_gross <= 0 then v_tdp > 30 else 1 - v_sub * (1 - v_tdp / 100) / v_gross > 0.3001 end;
   v_dstat := case
     when not v_need then 'none'
     when v_admin then coalesce(v_old ->> 'discount_status', 'none')
@@ -2307,7 +2307,7 @@ $$;
 revoke execute on function public.sys_crm_quote_discount(text, text, text) from public, anon;
 grant execute on function public.sys_crm_quote_discount(text, text, text) to authenticated;
 
--- status: 'sent' when the PDF goes out (refused while a discount above 20% is not approved), 'accepted' / 'rejected' by the owner
+-- status: 'sent' when the PDF goes out (refused while a discount above 30% is not approved), 'accepted' / 'rejected' by the owner
 create or replace function public.sys_crm_quote_set_status(p_id text, p_status text)
 returns text language plpgsql security definer set search_path = '' as $$
 declare
@@ -2329,8 +2329,8 @@ begin
   if p_status = v_q ->> 'status' then return p_status; end if;
   if p_status = 'sent' and v_lv < 9 then
     select coalesce(sum(i.qty * i.unit_price), 0) into v_gross from public.sys_l_quotation_items i where i.quotation_id::text = p_id;
-    v_need := case when v_gross <= 0 then (v_q ->> 'discount_pct')::numeric > 20
-                   else 1 - (v_q ->> 'subtotal')::numeric * (1 - coalesce((v_q ->> 'discount_pct')::numeric, 0) / 100) / v_gross > 0.2001 end;
+    v_need := case when v_gross <= 0 then (v_q ->> 'discount_pct')::numeric > 30
+                   else 1 - (v_q ->> 'subtotal')::numeric * (1 - coalesce((v_q ->> 'discount_pct')::numeric, 0) / 100) / v_gross > 0.3001 end;
     if v_need and coalesce(v_q ->> 'discount_status', '') <> 'approved' then raise exception 'discount needs approval'; end if;
   end if;
   update public.sys_l_quotations q set status = p_status where q.id::text = p_id;

@@ -29,7 +29,8 @@ self.SYS_CONFIG = {
     // leads.status values this database accepts (check constraint of the shared leads table)
     leadStatuses: [["new", "جديد"], ["contacted", "اتكلمنا"], ["site_visit", "زيارة موقع"],
                    ["quotation_sent", "عرض سعر اتبعت"], ["negotiation", "تفاوض"], ["won", "اتقفل ✓"], ["lost", "خسرناه"]],
-    discounts: [0, 10, 20, 30, 40]
+    discounts: [0, 10, 20, 30, 40],
+    discountApprovalAbove: 30         // % — an overall discount above this needs approval (must match the SQL script)
   },
 
   // Quotation PDF — the Tuya Suez template of site/tuya-suez/crm.html

@@ -512,8 +512,8 @@ viewAdmin = async function () {
     let s; try { s = await rpc("sys_price_settings_get"); } catch (e) { $("prBox").textContent = p3Err(e); return; }
     $("prBox").classList.remove("hint");
     $("prBox").innerHTML = `<label class="check"><input type="checkbox" id="prP" ${s.free_price ? "checked" : ""}> سعر حر — المبيعات تقدر تغيّر سعر المنتج في العرض</label>
-      <label class="check"><input type="checkbox" id="prD" ${s.free_discount ? "checked" : ""}> خصم حر — أي نسبة خصم (مش بس 0/10/20/30/40)</label>
-      <p class="hint">الخصم الإجمالي فوق 20% لسه محتاج موافقة في الحالتين. الأدمن دايماً حر.</p>`;
+      <label class="check"><input type="checkbox" id="prD" ${s.free_discount ? "checked" : ""}> خصم حر — أي نسبة خصم (مش بس ${CFG.crm.discounts.join("/")})</label>
+      <p class="hint">الخصم الإجمالي فوق ${CFG.crm.discountApprovalAbove}% لسه محتاج موافقة في الحالتين. الأدمن دايماً حر.</p>`;
     [["prP", "p_free_price"], ["prD", "p_free_discount"]].forEach(([id, k]) => $(id).onchange = async () => {
       try { await rpc("sys_price_settings_set", { p_free_price: null, p_free_discount: null, [k]: $(id).checked }); toast("اتحفظ ✓"); crm = null; }
       catch (e) { $(id).checked = !$(id).checked; toast(p3Err(e)); } });
