@@ -1,0 +1,3 @@
+# Tuya Suez company system: always checked against the server (no stale copy on phones / the home-screen app)
+/tuya-suez/system/*
+  Cache-Control: no-cache

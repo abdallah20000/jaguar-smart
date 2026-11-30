@@ -6,3 +6,4 @@
 - قاعدة ثابتة: مفيش رسالة أو بوست يطلع لعميل من غير موافقة عبدالله من التطبيق.
 - أي workflow جديد على السيرفر: `settings.errorWorkflow = lzyVmQ1h2buUrrbA` (موظف التستنج).
 - عبدالله عايز الكلام بالمصري ومن غير مقدمات.
+- نظام شركة Tuya Suez في `site/tuya-suez/system/` (نسخة من نظام AIX على Supabase بتاع جاكور، مفصولة بعمود `company`). قبل ما تلمسه اقرا `supabase/tuya-system/README.md`. الـ CRM القديم `/tuya-suez/` لسه شغال جنبه.
