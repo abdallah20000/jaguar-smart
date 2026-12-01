@@ -110,7 +110,15 @@ const recAfter = "\n-- #########################################################
   + rec.replace("__STRICT__", "true").split("\n").filter(l => !l.startsWith("--")).join("\n");
 const out = pre.trimEnd() + "\n" + recBefore + body + recAfter + "\n" + post.trimEnd() + "\n";
 
-const left = out.split("\n").filter(l => /'aix'|aixegypt|netlify\/functions|xenrnhg/i.test(l) && !/^\s*--/.test(l));
+// Second script: AIX migrations 127 + 128 («جدولي»: the agenda list, the day / week / month calendar, «حوّل لـ»).
+// Runs ON TOP of the first script, with the same rewriting (sys_l_* views, company tuya-suez).
+const FILES2 = ["127_sys_agenda", "128_sys_schedule"];
+const out2 = readFileSync(join(here, "parts", "127_before.sql"), "utf8").trimEnd() + "\n"
+  + FILES2.map(f => transform(f, readFileSync(join(src, f + ".sql"), "utf8"))).join("") + "\ncommit;\n";
+
+const left = (out + out2).split("\n").filter(l => /'aix'|aixegypt|netlify\/functions|xenrnhg/i.test(l) && !/^\s*--/.test(l));
 if (left.length) { console.error("AIX leftovers in code lines:\n" + left.join("\n")); process.exit(1); }
 writeFileSync(join(here, "tuya_suez_system_114_126.sql"), out);
+writeFileSync(join(here, "tuya_suez_127_128.sql"), out2);
+console.log(`ok: ${out2.split("\n").length} lines -> tuya_suez_127_128.sql`);
 console.log(`ok: ${out.split("\n").length} lines -> tuya_suez_system_114_126.sql`);

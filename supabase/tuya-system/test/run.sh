@@ -1,6 +1,7 @@
 #!/bin/bash
 # Local test of the Tuya Suez system script on an EMPTY Postgres (never touches Supabase).
 #   supabase/tuya-system/test/run.sh        (needs a local Postgres you can reach as the `postgres` OS user)
+# Then tuya_suez_127_128.sql twice + smoke_127_128.sql, in both.
 # A. fresh project:   stubs + the project's team schema (supabase/migrations 001 → 112) + the script twice + smoke.sql
 # B. old install:     the same, with the older sys_ tables and functions found on the real database (test/old_install.sql) first;
 #                     after the script its sys_ schema must be identical to A's
@@ -26,6 +27,9 @@ if [ "$(shape)" != "$(cat parts/expected_schema.json 2>/dev/null)" ]; then
 fi
 script; echo "A. script ran twice"
 run test/smoke.sql
+run tuya_suez_127_128.sql; run tuya_suez_127_128.sql; echo "A. 127+128 ran twice"
+run test/smoke_127_128.sql
+if run tuya_suez_system_114_126.sql > /dev/null 2>&1; then echo "A. the base script must refuse to run after 127+128"; exit 1; fi
 
 DB=${DB}_old; base; run test/old_install.sql; echo "B. old install: baseline ok"
 script; script; echo "B. script ran twice"
@@ -44,3 +48,5 @@ for k in want:
 if bad: print("B. the sys_ schema differs from a fresh install:\n" + "\n".join(bad)); sys.exit(1)
 print("B. sys_ schema matches a fresh install")'
 run test/smoke.sql
+run tuya_suez_127_128.sql; run tuya_suez_127_128.sql; echo "B. 127+128 ran twice"
+run test/smoke_127_128.sql

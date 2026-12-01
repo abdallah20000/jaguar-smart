@@ -1,12 +1,13 @@
 # نظام شركة Tuya Suez (`/tuya-suez/system/`)
 
-نسخة من «نظام الشركة» بتاع AIX (repo `abdallah20000/aix-website`، فولدر `system/`، commit `d9f1389`) شغالة على Supabase بتاع جاكور/تويا `snrsfpprlynixotjipmo`، ومنفصلة تماماً عن AIX (مشروع Supabase تاني، مفاتيح push تانية، config تاني).
+نسخة من «نظام الشركة» بتاع AIX (repo `abdallah20000/aix-website`، فولدر `system/`، commit `9562ef8`، لحد migration 128) شغالة على Supabase بتاع جاكور/تويا `snrsfpprlynixotjipmo`، ومنفصلة تماماً عن AIX (مشروع Supabase تاني، مفاتيح push تانية، config تاني).
 
 ## الملفات
 
 | الملف | إيه ده |
 |---|---|
 | `tuya_suez_system_114_126.sql` | **السكريبت الجاهز**: migrations 114→126 بتاعة AIX في ملف واحد لتويا. يتشغّل باليد في SQL Editor بتاع `snrsfpprlynixotjipmo`. transaction واحدة، وآمن لو اتشغّل مرتين. |
+| `tuya_suez_127_128.sql` | «جدولي» (كالندر يوم/أسبوع/شهر + «المطلوب مننا» + «حوّل لـ»): migrations 127 و128 بتاعة AIX. يتشغّل **فوق** السكريبت الأساسي، transaction واحدة، آمن مرتين. بعده السكريبت الأساسي بيرفض يتشغّل تاني (مش محتاجه). |
 | `build.mjs` + `parts/` | المولّد. ما تعدّلش الـ SQL بإيدك: `node supabase/tuya-system/build.mjs <aix-website/supabase/migrations>` |
 | `test/run.sh` | اختبار محلي على Postgres فاضي، مرتين: مشروع نضيف، ومشروع عليه التركيب القديم (stubs + سكيما المشروع 001→112 + السكريبت مرتين + `smoke.sql`) |
 | `test/push.test.mjs` | اختبار دالة الـ push (تشفير RFC 8291 + توقيع VAPID) من غير ما يبعت حاجة |

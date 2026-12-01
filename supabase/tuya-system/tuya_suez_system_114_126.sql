@@ -38,6 +38,10 @@ begin
       raise exception 'STOP: public.% has no company column — the data is not split by company, nothing was changed', t;
     end if;
   end loop;
+  -- this script is the base (114 → 126). Once a later script is installed it must not run again: it would take their functions away
+  if to_regclass('public.sys_agenda_dates') is not null then
+    raise exception 'STOP: tuya_suez_127_128.sql is already installed on this database — the base script is not needed again, nothing was changed';
+  end if;
   if to_regclass('public.sys_companies') is not null then
     if exists (select 1 from public.sys_companies c where c.id <> 'tuya-suez') then
       raise exception 'STOP: public.sys_companies already holds another company — nothing was changed';
