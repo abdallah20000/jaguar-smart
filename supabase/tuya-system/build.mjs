@@ -11,7 +11,7 @@
 //      A Jaguar row can therefore never be read or written from the Tuya Suez system.
 //   3. Four AIX-only CRM tables (tasks, interactions, decisions, app_settings) do not exist here: created empty as sys_l_*.
 //   4. AIX seed data (the China invoice) is left out. Push goes to the Cloudflare Pages Function.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -100,9 +100,25 @@ function transform(name, sql) {
 const pre = readFileSync(join(here, "parts", "00_before.sql"), "utf8");
 const post = readFileSync(join(here, "parts", "99_after.sql"), "utf8");
 const body = FILES.map(f => transform(f, readFileSync(join(src, f + ".sql"), "utf8"))).join("");
-const out = pre.trimEnd() + "\n" + body + "\n" + post.trimEnd() + "\n";
+// The shape of a fresh install (test/run.sh writes it): an older install found on the database is brought to it, see parts/reconcile.sql
+const expFile = join(here, "parts", "expected_schema.json");
+const expected = existsSync(expFile) ? readFileSync(expFile, "utf8").trim() : "{}";
+const rec = readFileSync(join(here, "parts", "reconcile.sql"), "utf8");
+const recBefore = `\n-- ---------- 0.5 an older install of the system on this database ----------\ncreate temp table sys__expected on commit drop as select $sysexp$${expected}$sysexp$::jsonb as j;\n`
+  + rec.replace("__STRICT__", "false");
+const recAfter = "\n-- #####################################################################################\n-- ## the database must now match this version exactly\n-- #####################################################################################\n"
+  + rec.replace("__STRICT__", "true").split("\n").filter(l => !l.startsWith("--")).join("\n");
+const out = pre.trimEnd() + "\n" + recBefore + body + recAfter + "\n" + post.trimEnd() + "\n";
 
-const left = out.split("\n").filter(l => /'aix'|aixegypt|netlify\/functions|xenrnhg/i.test(l) && !/^\s*--/.test(l));
+// Second script: AIX migrations 127 + 128 («جدولي»: the agenda list, the day / week / month calendar, «حوّل لـ»).
+// Runs ON TOP of the first script, with the same rewriting (sys_l_* views, company tuya-suez).
+const FILES2 = ["127_sys_agenda", "128_sys_schedule"];
+const out2 = readFileSync(join(here, "parts", "127_before.sql"), "utf8").trimEnd() + "\n"
+  + FILES2.map(f => transform(f, readFileSync(join(src, f + ".sql"), "utf8"))).join("") + "\ncommit;\n";
+
+const left = (out + out2).split("\n").filter(l => /'aix'|aixegypt|netlify\/functions|xenrnhg/i.test(l) && !/^\s*--/.test(l));
 if (left.length) { console.error("AIX leftovers in code lines:\n" + left.join("\n")); process.exit(1); }
 writeFileSync(join(here, "tuya_suez_system_114_126.sql"), out);
+writeFileSync(join(here, "tuya_suez_127_128.sql"), out2);
+console.log(`ok: ${out2.split("\n").length} lines -> tuya_suez_127_128.sql`);
 console.log(`ok: ${out.split("\n").length} lines -> tuya_suez_system_114_126.sql`);

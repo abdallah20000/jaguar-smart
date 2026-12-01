@@ -8,10 +8,10 @@ self.addEventListener("fetch", () => {}); // network as usual
 self.addEventListener("push", e => {
   let n = {};
   try { n = e.data ? e.data.json() : {}; } catch { n = { title: TITLE, body: e.data && e.data.text() }; }
-  const task = n.ref && n.ref.task;
-  e.waitUntil(self.registration.showNotification(n.title || TITLE, {
+  const task = n.ref && n.ref.task, kind = n.kind || (n.notification && n.notification.kind);
+  e.waitUntil(self.registration.showNotification((kind === "task.reminder" ? "🗓️ " : "") + (n.title || TITLE), {
     body: n.body || "", icon: "icon-192.png", badge: "icon-192.png", dir: "rtl", lang: "ar",
-    tag: n.id || undefined, data: { url: task ? "./#task/" + task : n.ref && n.ref.route ? "./#" + n.ref.route : "./#notifications" }
+    tag: n.id || undefined, data: { url: kind === "task.reminder" ? "./#agenda" : task ? "./#task/" + task : n.ref && n.ref.route ? "./#" + n.ref.route : "./#notifications" }
   }));
 });
 
