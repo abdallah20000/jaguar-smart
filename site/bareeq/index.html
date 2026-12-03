@@ -87,7 +87,7 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
 .p{background:var(--bg);padding:44px 32px;display:flex;flex-direction:column;text-align:center;transition:background .4s}
 .p:hover{background:var(--bg2)}.p.best{background:var(--bg2)}
 .p .k{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.4em}
-.p .art{width:100%;max-width:300px;height:auto;margin:18px auto 4px;display:block}
+.p .art{width:100%;max-width:320px;aspect-ratio:1/1;height:auto;object-fit:cover;margin:18px auto 4px;display:block;border:1px solid var(--line);background:#fff}
 .p h3{font-size:2.1rem;margin:14px 0 6px}.p .d{color:var(--soft);font-size:.95rem;margin-bottom:22px}
 .p ul{list-style:none;padding:0;margin:0 0 28px;flex:1;font-size:.93rem;color:var(--soft)}.p li{padding:9px 0;border-top:1px solid var(--line)}
 .price{font:400 1.25rem "Cormorant Garamond",serif;font-style:italic;margin-bottom:22px}
@@ -98,44 +98,17 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
     <span class="note">Preview edition · prices and final contents to be confirmed</span></div>
   <div class="grid">
     <article class="p"><span class="k">For dental clinics</span>
-      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
-        <ellipse cx="150" cy="212" rx="104" ry="9" fill="#000" opacity=".45"/>
-        <rect x="52" y="96" width="196" height="112" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
-        <path d="M52 124h196" stroke="url(#g)" stroke-width="1"/>
-        <text x="150" y="168" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" letter-spacing="8" fill="url(#g)">BAREEQ</text>
-        <text x="150" y="188" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="4" fill="#a9b0a6">OFFICE KIT</text>
-        <g stroke="url(#g)" stroke-width="1.3"><rect x="84" y="34" width="16" height="74" rx="3" fill="#182624"/><rect x="118" y="24" width="16" height="84" rx="3" fill="#182624"/><rect x="152" y="34" width="16" height="74" rx="3" fill="#182624"/><rect x="198" y="46" width="30" height="62" rx="5" fill="#0b1211"/></g>
-        <path d="M92 34V20M126 24V10M160 34V20" stroke="#e6cf9c" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/Hc74344e489c7487e9ce86f53d4365df1g.png" alt="BAREEQ Office Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Office Kit</h3><p class="d">For in-chair sessions by a dentist.</p>
       <ul><li>Professional whitening gel syringes</li><li>Gum barrier</li><li>For use by dental professionals only</li></ul>
       <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Office Kit">Add to bag</button></article>
     <article class="p best"><span class="k">Signature</span>
-      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
-        <ellipse cx="150" cy="212" rx="104" ry="9" fill="#000" opacity=".45"/>
-        <rect x="58" y="112" width="184" height="96" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
-        <text x="150" y="162" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" letter-spacing="8" fill="url(#g)">BAREEQ</text>
-        <text x="150" y="182" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="4" fill="#a9b0a6">HOME KIT</text>
-        <path d="M104 98c0-36 20-60 46-60s46 24 46 60" fill="#182624" stroke="url(#g)" stroke-width="1.3"/>
-        <path d="M118 98c0-24 14-40 32-40s32 16 32 40" stroke="#e6cf9c" stroke-width="1.3" stroke-dasharray="1 7" stroke-linecap="round"/>
-        <rect x="96" y="94" width="108" height="12" rx="6" fill="#0b1211" stroke="url(#g)" stroke-width="1.3"/>
-        <rect x="228" y="40" width="10" height="66" rx="5" fill="url(#g)" transform="rotate(10 233 73)"/>
-        <rect x="60" y="44" width="10" height="62" rx="5" fill="url(#g)" transform="rotate(-10 65 75)"/>
-      </svg>
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/H9cf98311ca594960a3b1d2baa97a1e29f.jpg" alt="BAREEQ Home Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Home Kit</h3><p class="d">Everything, in one box.</p>
       <ul><li>LED light device</li><li>Soft-fit mouth tray</li><li>Precision gel pens</li><li>Printed guide</li></ul>
       <div class="price">Price to be announced</div><button class="btn" data-add="The Home Kit">Add to bag</button></article>
     <article class="p"><span class="k">Complete</span>
-      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
-        <ellipse cx="150" cy="212" rx="118" ry="9" fill="#000" opacity=".45"/>
-        <rect x="34" y="84" width="130" height="124" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
-        <text x="99" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="6" fill="url(#g)">BAREEQ</text>
-        <text x="99" y="168" text-anchor="middle" font-family="Jost,sans-serif" font-size="6" letter-spacing="3" fill="#a9b0a6">OFFICE KIT</text>
-        <rect x="136" y="116" width="130" height="92" rx="4" fill="#182624" stroke="url(#g)" stroke-width="1.3"/>
-        <text x="201" y="166" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="6" fill="url(#g)">BAREEQ</text>
-        <text x="201" y="184" text-anchor="middle" font-family="Jost,sans-serif" font-size="6" letter-spacing="3" fill="#a9b0a6">HOME KIT</text>
-        <path d="M150 56c8-18 34-18 34 2 0 14-18 20-34 34-16-14-34-20-34-34 0-20 26-20 34-2z" stroke="url(#g)" stroke-width="1.3" fill="none" transform="translate(52 -28) scale(.62)"/>
-      </svg>
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/H57eb2375749c408b99a28d71a67f52c9k.png" alt="BAREEQ Bundle" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Bundle</h3><p class="d">The clinic session, then the upkeep at home.</p>
       <ul><li>One Office Kit</li><li>One Home Kit</li></ul>
       <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Bundle">Add to bag</button></article>
