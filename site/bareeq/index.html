@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* BAREEQ: near-black pine, ivory, champagne. Cormorant Garamond display, Jost text. Quiet, wide, slow. */
-:root{--bg:#0b1211;--bg2:#111b19;--ink:#f3eee3;--soft:#a9b0a6;--gold:#c9a86a;--line:rgba(243,238,227,.14)}
+/* BAREEQ: warm ivory, deep pine ink, champagne. Cormorant Garamond display, Jost text. Quiet, wide, slow. */
+:root{--bg:#fbf8f2;--bg2:#f2ede3;--ink:#16211f;--soft:#5f6b66;--gold:#a8843f;--line:rgba(22,33,31,.14)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;letter-spacing:.01em}
 h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:400;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
 h2{font-size:clamp(2rem,5.5vw,3.4rem)}p{margin:0 0 1em}a{color:inherit}
 .wrap{max-width:1160px;margin:auto;padding:0 24px}section{padding:96px 0}
 .eyebrow{font:400 .72rem Jost;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:18px}
-.btn{display:inline-block;cursor:pointer;font:400 .78rem Jost;letter-spacing:.24em;text-transform:uppercase;padding:17px 34px;border:1px solid var(--gold);background:var(--gold);color:#0b1211;text-decoration:none;transition:background .3s,color .3s}
+.btn{display:inline-block;cursor:pointer;font:400 .78rem Jost;letter-spacing:.24em;text-transform:uppercase;padding:17px 34px;border:1px solid var(--gold);background:var(--gold);color:#fff;text-decoration:none;transition:background .3s,color .3s}
 .btn:hover{background:transparent;color:var(--gold)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,8 +24,8 @@ h2{font-size:clamp(2rem,5.5vw,3.4rem)}p{margin:0 0 1em}a{color:inherit}
 <body>
 
 <style>
-.bar{text-align:center;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;padding:9px 12px;background:var(--gold);color:#0b1211}
-header{position:sticky;top:0;z-index:5;background:rgba(11,18,17,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{text-align:center;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;padding:9px 12px;background:var(--ink);color:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(251,248,242,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:74px}
 nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--gold)}
 .logo{font:500 1.7rem "Cormorant Garamond",serif;letter-spacing:.42em;text-decoration:none;padding-left:.42em}
@@ -40,13 +40,13 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
 </div></header>
 
 <style>
-.hero{padding:0;min-height:86vh;display:grid;align-items:center;background:radial-gradient(900px 520px at 72% 42%,rgba(201,168,106,.17),transparent 62%),var(--bg)}
+.hero{padding:0;min-height:86vh;display:grid;align-items:center;background:radial-gradient(900px 520px at 72% 42%,rgba(201,168,106,.22),transparent 62%),var(--bg)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:70px}
 .hero h1{font-size:clamp(3rem,9.5vw,6.6rem);margin-bottom:.28em}.hero h1 i{color:var(--gold)}
 .hero p{color:var(--soft);font-size:1.12rem;max-width:30em;margin-bottom:34px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero svg{width:100%;max-width:470px;height:auto;display:block;margin:auto}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero svg{max-width:300px;order:-1}}
+.hero .shot{width:100%;max-width:480px;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;margin:auto;box-shadow:0 40px 80px -40px rgba(22,33,31,.45)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero .shot{max-width:320px;order:-1}}
 </style>
 <section class="hero" id="top"><div class="wrap">
   <div>
@@ -55,20 +55,7 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
     <p>An LED device, a soft-fit tray and precision gel pens, composed into one considered set. A few unhurried minutes a day, at home.</p>
     <div class="cta"><a class="btn" href="#collection">Discover the set</a><a class="btn ghost" href="#ritual">How it works</a></div>
   </div>
-  <svg viewBox="0 0 400 440" fill="none" aria-hidden="true">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6cf9c"/><stop offset="1" stop-color="#9c7c40"/></linearGradient></defs>
-    <ellipse cx="200" cy="398" rx="150" ry="14" fill="#000" opacity=".4"/>
-    <rect x="70" y="170" width="260" height="220" rx="6" fill="#131f1d" stroke="url(#g)" stroke-width="1.5"/>
-    <rect x="70" y="170" width="260" height="46" rx="6" fill="#182624" stroke="url(#g)" stroke-width="1.5"/>
-    <text x="200" y="300" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" letter-spacing="13" fill="url(#g)">BAREEQ</text>
-    <path d="M150 322h100" stroke="url(#g)" stroke-width="1"/>
-    <text x="200" y="346" text-anchor="middle" font-family="Jost,sans-serif" font-size="9" letter-spacing="5" fill="#a9b0a6">WHITENING SET</text>
-    <path d="M132 150c0-52 30-86 68-86s68 34 68 86" fill="#182624" stroke="url(#g)" stroke-width="1.5"/>
-    <path d="M150 150c0-36 22-60 50-60s50 24 50 60" stroke="#e6cf9c" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round"/>
-    <rect x="122" y="146" width="156" height="16" rx="8" fill="#0b1211" stroke="url(#g)" stroke-width="1.5"/>
-    <rect x="318" y="62" width="14" height="96" rx="7" fill="url(#g)" transform="rotate(12 325 110)"/>
-    <path d="M200 22v22M189 33h22M58 96v14M51 103h14" stroke="#e6cf9c" stroke-width="1.2" stroke-linecap="round"/>
-  </svg>
+  <img class="shot" src="https://s.alicdn.com/@sc04/kf/H883c9df6c0b54b77ab2864f10ff968cbk.jpg" alt="BAREEQ whitening set" referrerpolicy="no-referrer" width="750" height="750">
 </div></section>
 
 <style>
@@ -98,17 +85,17 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
     <span class="note">Preview edition · prices and final contents to be confirmed</span></div>
   <div class="grid">
     <article class="p"><span class="k">For dental clinics</span>
-      <img class="art" src="https://s.alicdn.com/@sc04/kf/Hc74344e489c7487e9ce86f53d4365df1g.png" alt="BAREEQ Office Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/Hf7b0cae61b1542809f9ff6d486ffdba6W.jpg" alt="BAREEQ Office Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Office Kit</h3><p class="d">For in-chair sessions by a dentist.</p>
       <ul><li>Professional whitening gel syringes</li><li>Gum barrier</li><li>For use by dental professionals only</li></ul>
       <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Office Kit">Add to bag</button></article>
     <article class="p best"><span class="k">Signature</span>
-      <img class="art" src="https://s.alicdn.com/@sc04/kf/H9cf98311ca594960a3b1d2baa97a1e29f.jpg" alt="BAREEQ Home Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/He42f70e0086548649df039760edbef1dp.jpg" alt="BAREEQ Home Kit" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Home Kit</h3><p class="d">Everything, in one box.</p>
       <ul><li>LED light device</li><li>Soft-fit mouth tray</li><li>Precision gel pens</li><li>Printed guide</li></ul>
       <div class="price">Price to be announced</div><button class="btn" data-add="The Home Kit">Add to bag</button></article>
     <article class="p"><span class="k">Complete</span>
-      <img class="art" src="https://s.alicdn.com/@sc04/kf/H57eb2375749c408b99a28d71a67f52c9k.png" alt="BAREEQ Bundle" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
+      <img class="art" src="https://s.alicdn.com/@sc04/kf/H883c9df6c0b54b77ab2864f10ff968cbk.jpg" alt="BAREEQ Bundle" loading="lazy" referrerpolicy="no-referrer" width="750" height="750">
       <h3>The Bundle</h3><p class="d">The clinic session, then the upkeep at home.</p>
       <ul><li>One Office Kit</li><li>One Home Kit</li></ul>
       <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Bundle">Add to bag</button></article>
@@ -165,7 +152,7 @@ nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:u
 <style>
 footer{border-top:1px solid var(--line);padding:56px 0 70px;text-align:center;color:var(--soft);font-size:.8rem;letter-spacing:.12em}
 footer .logo{display:block;margin-bottom:14px;color:var(--ink)}
-#cart{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;justify-content:flex-end}
+#cart{position:fixed;inset:0;background:rgba(22,33,31,.45);display:none;z-index:20;justify-content:flex-end}
 #cart.on{display:flex}
 #cart .sheet{background:var(--bg2);border-left:1px solid var(--line);width:min(460px,100%);height:100%;overflow:auto;padding:26px 28px 40px}
 #cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
