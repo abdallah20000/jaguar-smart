@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAREEQ — The At-Home Whitening Ritual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* BAREEQ: near-black pine, ivory, champagne. Cormorant Garamond display, Jost text. Quiet, wide, slow. */
+:root{--bg:#0b1211;--bg2:#111b19;--ink:#f3eee3;--soft:#a9b0a6;--gold:#c9a86a;--line:rgba(243,238,227,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;letter-spacing:.01em}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:400;line-height:1.08;margin:0 0 .45em;text-wrap:balance}
+h2{font-size:clamp(2rem,5.5vw,3.4rem)}p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}section{padding:96px 0}
+.eyebrow{font:400 .72rem Jost;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:18px}
+.btn{display:inline-block;cursor:pointer;font:400 .78rem Jost;letter-spacing:.24em;text-transform:uppercase;padding:17px 34px;border:1px solid var(--gold);background:var(--gold);color:#0b1211;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--gold)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{text-align:center;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;padding:9px 12px;background:var(--gold);color:#0b1211}
+header{position:sticky;top:0;z-index:5;background:rgba(11,18,17,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:74px}
+nav{display:flex;gap:30px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--gold)}
+.logo{font:500 1.7rem "Cormorant Garamond",serif;letter-spacing:.42em;text-decoration:none;padding-left:.42em}
+.bag{justify-self:end;background:none;border:0;color:var(--ink);cursor:pointer;font:400 .74rem Jost;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:760px){nav{display:none}header .wrap{grid-template-columns:auto 1fr}.logo{font-size:1.35rem}}
+</style>
+<div class="bar">Cash on delivery · Shipping across Egypt</div>
+<header><div class="wrap">
+  <nav><a href="#collection">Collection</a><a href="#ritual">The Ritual</a><a href="#care">Care</a></nav>
+  <a class="logo" href="#top">BAREEQ</a>
+  <button class="bag" id="openCart">Bag (<span id="count">0</span>)</button>
+</div></header>
+
+<style>
+.hero{padding:0;min-height:86vh;display:grid;align-items:center;background:radial-gradient(900px 520px at 72% 42%,rgba(201,168,106,.17),transparent 62%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:70px}
+.hero h1{font-size:clamp(3rem,9.5vw,6.6rem);margin-bottom:.28em}.hero h1 i{color:var(--gold)}
+.hero p{color:var(--soft);font-size:1.12rem;max-width:30em;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero svg{width:100%;max-width:470px;height:auto;display:block;margin:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.hero svg{max-width:300px;order:-1}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow">The at-home whitening ritual</span>
+    <h1>A brighter smile, <i>quietly</i> yours.</h1>
+    <p>An LED device, a soft-fit tray and precision gel pens, composed into one considered set. A few unhurried minutes a day, at home.</p>
+    <div class="cta"><a class="btn" href="#collection">Discover the set</a><a class="btn ghost" href="#ritual">How it works</a></div>
+  </div>
+  <svg viewBox="0 0 400 440" fill="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6cf9c"/><stop offset="1" stop-color="#9c7c40"/></linearGradient></defs>
+    <ellipse cx="200" cy="398" rx="150" ry="14" fill="#000" opacity=".4"/>
+    <rect x="70" y="170" width="260" height="220" rx="6" fill="#131f1d" stroke="url(#g)" stroke-width="1.5"/>
+    <rect x="70" y="170" width="260" height="46" rx="6" fill="#182624" stroke="url(#g)" stroke-width="1.5"/>
+    <text x="200" y="300" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="34" letter-spacing="13" fill="url(#g)">BAREEQ</text>
+    <path d="M150 322h100" stroke="url(#g)" stroke-width="1"/>
+    <text x="200" y="346" text-anchor="middle" font-family="Jost,sans-serif" font-size="9" letter-spacing="5" fill="#a9b0a6">WHITENING SET</text>
+    <path d="M132 150c0-52 30-86 68-86s68 34 68 86" fill="#182624" stroke="url(#g)" stroke-width="1.5"/>
+    <path d="M150 150c0-36 22-60 50-60s50 24 50 60" stroke="#e6cf9c" stroke-width="1.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+    <rect x="122" y="146" width="156" height="16" rx="8" fill="#0b1211" stroke="url(#g)" stroke-width="1.5"/>
+    <rect x="318" y="62" width="14" height="96" rx="7" fill="url(#g)" transform="rotate(12 325 110)"/>
+    <path d="M200 22v22M189 33h22M58 96v14M51 103h14" stroke="#e6cf9c" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+</div></section>
+
+<style>
+.strip{padding:0;border-block:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip div{padding:30px 18px;text-align:center;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.strip div+div{border-left:1px solid var(--line)}
+@media(max-width:640px){.strip .wrap{grid-template-columns:1fr}.strip div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="strip"><div class="wrap"><div>Cash on delivery</div><div>Delivered across Egypt</div><div>Concierge on WhatsApp</div></div></section>
+
+<style>
+.head{text-align:center;max-width:640px;margin:0 auto 56px}.head p{color:var(--soft)}
+.note{font-size:.76rem;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line);padding:8px 16px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.p{background:var(--bg);padding:44px 32px;display:flex;flex-direction:column;text-align:center;transition:background .4s}
+.p:hover{background:var(--bg2)}.p.best{background:var(--bg2)}
+.p .k{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);min-height:1.4em}
+.p .art{width:100%;max-width:300px;height:auto;margin:18px auto 4px;display:block}
+.p h3{font-size:2.1rem;margin:14px 0 6px}.p .d{color:var(--soft);font-size:.95rem;margin-bottom:22px}
+.p ul{list-style:none;padding:0;margin:0 0 28px;flex:1;font-size:.93rem;color:var(--soft)}.p li{padding:9px 0;border-top:1px solid var(--line)}
+.price{font:400 1.25rem "Cormorant Garamond",serif;font-style:italic;margin-bottom:22px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+<section id="collection"><div class="wrap">
+  <div class="head"><span class="eyebrow">The collection</span><h2>Three ways to begin.</h2>
+    <span class="note">Preview edition · prices and final contents to be confirmed</span></div>
+  <div class="grid">
+    <article class="p"><span class="k">For dental clinics</span>
+      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
+        <ellipse cx="150" cy="212" rx="104" ry="9" fill="#000" opacity=".45"/>
+        <rect x="52" y="96" width="196" height="112" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
+        <path d="M52 124h196" stroke="url(#g)" stroke-width="1"/>
+        <text x="150" y="168" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" letter-spacing="8" fill="url(#g)">BAREEQ</text>
+        <text x="150" y="188" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="4" fill="#a9b0a6">OFFICE KIT</text>
+        <g stroke="url(#g)" stroke-width="1.3"><rect x="84" y="34" width="16" height="74" rx="3" fill="#182624"/><rect x="118" y="24" width="16" height="84" rx="3" fill="#182624"/><rect x="152" y="34" width="16" height="74" rx="3" fill="#182624"/><rect x="198" y="46" width="30" height="62" rx="5" fill="#0b1211"/></g>
+        <path d="M92 34V20M126 24V10M160 34V20" stroke="#e6cf9c" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <h3>The Office Kit</h3><p class="d">For in-chair sessions by a dentist.</p>
+      <ul><li>Professional whitening gel syringes</li><li>Gum barrier</li><li>For use by dental professionals only</li></ul>
+      <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Office Kit">Add to bag</button></article>
+    <article class="p best"><span class="k">Signature</span>
+      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
+        <ellipse cx="150" cy="212" rx="104" ry="9" fill="#000" opacity=".45"/>
+        <rect x="58" y="112" width="184" height="96" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
+        <text x="150" y="162" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="20" letter-spacing="8" fill="url(#g)">BAREEQ</text>
+        <text x="150" y="182" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="4" fill="#a9b0a6">HOME KIT</text>
+        <path d="M104 98c0-36 20-60 46-60s46 24 46 60" fill="#182624" stroke="url(#g)" stroke-width="1.3"/>
+        <path d="M118 98c0-24 14-40 32-40s32 16 32 40" stroke="#e6cf9c" stroke-width="1.3" stroke-dasharray="1 7" stroke-linecap="round"/>
+        <rect x="96" y="94" width="108" height="12" rx="6" fill="#0b1211" stroke="url(#g)" stroke-width="1.3"/>
+        <rect x="228" y="40" width="10" height="66" rx="5" fill="url(#g)" transform="rotate(10 233 73)"/>
+        <rect x="60" y="44" width="10" height="62" rx="5" fill="url(#g)" transform="rotate(-10 65 75)"/>
+      </svg>
+      <h3>The Home Kit</h3><p class="d">Everything, in one box.</p>
+      <ul><li>LED light device</li><li>Soft-fit mouth tray</li><li>Precision gel pens</li><li>Printed guide</li></ul>
+      <div class="price">Price to be announced</div><button class="btn" data-add="The Home Kit">Add to bag</button></article>
+    <article class="p"><span class="k">Complete</span>
+      <svg class="art" viewBox="0 0 300 240" fill="none" aria-hidden="true">
+        <ellipse cx="150" cy="212" rx="118" ry="9" fill="#000" opacity=".45"/>
+        <rect x="34" y="84" width="130" height="124" rx="4" fill="#131f1d" stroke="url(#g)" stroke-width="1.3"/>
+        <text x="99" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="6" fill="url(#g)">BAREEQ</text>
+        <text x="99" y="168" text-anchor="middle" font-family="Jost,sans-serif" font-size="6" letter-spacing="3" fill="#a9b0a6">OFFICE KIT</text>
+        <rect x="136" y="116" width="130" height="92" rx="4" fill="#182624" stroke="url(#g)" stroke-width="1.3"/>
+        <text x="201" y="166" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" letter-spacing="6" fill="url(#g)">BAREEQ</text>
+        <text x="201" y="184" text-anchor="middle" font-family="Jost,sans-serif" font-size="6" letter-spacing="3" fill="#a9b0a6">HOME KIT</text>
+        <path d="M150 56c8-18 34-18 34 2 0 14-18 20-34 34-16-14-34-20-34-34 0-20 26-20 34-2z" stroke="url(#g)" stroke-width="1.3" fill="none" transform="translate(52 -28) scale(.62)"/>
+      </svg>
+      <h3>The Bundle</h3><p class="d">The clinic session, then the upkeep at home.</p>
+      <ul><li>One Office Kit</li><li>One Home Kit</li></ul>
+      <div class="price">Price to be announced</div><button class="btn ghost" data-add="The Bundle">Add to bag</button></article>
+  </div>
+</div></section>
+
+<style>
+#ritual{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--gold);padding-top:22px}
+.steps li::before{content:"0" counter(s);font:italic 400 2.6rem "Cormorant Garamond",serif;color:var(--gold);display:block;margin-bottom:10px}
+.steps b{font:400 1.45rem "Cormorant Garamond",serif;display:block;margin-bottom:6px}.steps span{color:var(--soft);font-size:.95rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="ritual"><div class="wrap">
+  <div class="head"><span class="eyebrow">The ritual</span><h2>Four unhurried steps.</h2><p>Always follow the printed guide inside your box.</p></div>
+  <ol class="steps">
+    <li><b>Prepare</b><span>Brush as usual and dry your teeth.</span></li>
+    <li><b>Apply</b><span>A thin layer of gel on the teeth, away from the gums.</span></li>
+    <li><b>Illuminate</b><span>Place the tray and switch on the light for the time stated in the guide.</span></li>
+    <li><b>Rinse</b><span>Remove, rinse, and clean the tray with water.</span></li>
+  </ol>
+</div></section>
+
+<style>
+#care .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+#care p{color:var(--soft)}#care ul{list-style:none;padding:0;margin:0}
+#care li{padding:18px 0;border-bottom:1px solid var(--line)}#care li:first-child{border-top:1px solid var(--line)}
+#faq details{border-bottom:1px solid var(--line);padding:22px 0}#faq details:first-of-type{border-top:1px solid var(--line)}
+#faq summary{cursor:pointer;font:400 1.5rem "Cormorant Garamond",serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+#faq summary::after{content:"+";color:var(--gold)}#faq details[open] summary::after{content:"–"}
+#faq details p{margin:12px 0 0;color:var(--soft);max-width:44em}
+@media(max-width:820px){#care .wrap{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="care"><div class="wrap">
+  <div><span class="eyebrow">Before you begin</span><h2>Considered care.</h2>
+    <p>Whitening is cosmetic. Results differ from one person to another, and it works on natural teeth only, not on fillings, crowns or veneers.</p></div>
+  <ul>
+    <li>If you have sensitive teeth, gum concerns or cavities, speak to your dentist first.</li>
+    <li>Not suitable during pregnancy or breastfeeding, or for anyone under 18.</li>
+    <li>Do not swallow the gel, and do not exceed the stated time.</li>
+    <li>If you feel pain or strong sensitivity, stop and consult your dentist.</li>
+  </ul>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
+  <div class="head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+  <details><summary>How do I pay?</summary><p>Cash on delivery. You pay the courier when your order arrives.</p></details>
+  <details><summary>How long does delivery take?</summary><p>Delivery times will be confirmed with our courier and stated here before launch.</p></details>
+  <details><summary>When will I see a result?</summary><p>It varies from person to person. We do not promise a number of shades or a fixed timeline.</p></details>
+  <details><summary>What if something arrives damaged?</summary><p>Message our concierge on WhatsApp with a photo. The full exchange policy will be published here.</p></details>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 70px;text-align:center;color:var(--soft);font-size:.8rem;letter-spacing:.12em}
+footer .logo{display:block;margin-bottom:14px;color:var(--ink)}
+#cart{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20;justify-content:flex-end}
+#cart.on{display:flex}
+#cart .sheet{background:var(--bg2);border-left:1px solid var(--line);width:min(460px,100%);height:100%;overflow:auto;padding:26px 28px 40px}
+#cart .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+#cart h3{font-size:2rem;margin:0}
+#cart .x{border:1px solid var(--line);background:none;color:var(--ink);width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font:400 1.25rem "Cormorant Garamond",serif}
+.qty{font:300 1rem Jost}.qty button{width:30px;height:30px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.qty span{display:inline-block;min-width:30px;text-align:center}
+#cart label{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:20px 0 6px}
+#cart input,#cart textarea{width:100%;padding:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:300 1rem Jost}
+#cart .btn{width:100%;margin-top:22px;text-align:center}
+#out{white-space:pre-wrap;border:1px solid var(--line);padding:14px;margin-top:18px;font-size:.92rem;display:none}
+.empty{color:var(--soft);padding:14px 0}
+</style>
+<footer><div class="wrap"><a class="logo" href="#top">BAREEQ</a>Preview edition for review · WhatsApp number and address to be added before launch</div></footer>
+
+<div id="cart" role="dialog" aria-modal="true" aria-label="Your bag">
+  <div class="sheet">
+    <div class="top"><h3>Your bag</h3><button class="x" id="closeCart" aria-label="Close">✕</button></div>
+    <div id="items"></div>
+    <form id="order">
+      <label for="n">Full name</label><input id="n" required autocomplete="name">
+      <label for="ph">Mobile number</label><input id="ph" required inputmode="tel" autocomplete="tel">
+      <label for="ad">Governorate and address</label><textarea id="ad" rows="2" required></textarea>
+      <button class="btn" type="submit">Prepare order</button>
+    </form>
+    <div id="out"></div>
+    <button class="btn ghost" id="copy" style="display:none">Copy order</button>
+  </div>
+</div>
+
+<script>
+const cart={};const $=s=>document.querySelector(s);
+function render(){
+  const names=Object.keys(cart);let n=0;names.forEach(k=>n+=cart[k]);$('#count').textContent=n;
+  $('#items').innerHTML=names.length?names.map(k=>`<div class="row"><span>${k}</span><span class="qty"><button data-d="${k}" aria-label="Less">−</button><span>${cart[k]}</span><button data-i="${k}" aria-label="More">+</button></span></div>`).join(''):'<p class="empty">Your bag is empty. Choose a set to begin.</p>';
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;render();$('#cart').classList.add('on')}
+  if(t.dataset.i){cart[t.dataset.i]++;render()}
+  if(t.dataset.d){if(--cart[t.dataset.d]<=0)delete cart[t.dataset.d];render()}
+  if(t.id==='openCart')$('#cart').classList.add('on');
+  if(t.id==='closeCart'||t.id==='cart')$('#cart').classList.remove('on');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#cart').classList.remove('on')});
+$('#order').addEventListener('submit',e=>{
+  e.preventDefault();const names=Object.keys(cart);const o=$('#out');o.style.display='block';
+  if(!names.length){o.textContent='Your bag is empty. Choose a set to begin.';$('#copy').style.display='none';return}
+  o.textContent='New order — BAREEQ\n'+names.map(k=>'• '+k+' × '+cart[k]).join('\n')+'\nName: '+$('#n').value+'\nMobile: '+$('#ph').value+'\nAddress: '+$('#ad').value+'\n\n(Preview edition: this order is not sent anywhere yet. Copy it and send it on WhatsApp.)';
+  $('#copy').style.display='block';
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#copy').textContent='Copied ✓'}catch(_){$('#copy').textContent='Select the text and copy it'}});
+render();
+</script>
+</body>
+</html>
